@@ -1,0 +1,9 @@
+// rat, 165 bpm. import the samples folder first
+setcpm(165/4)
+
+// 16 steps = 1 bar. ~ is silent.
+$: s("rat_bd ~ ~ ~  ~ ~ ~ rat_bd  ~ ~ rat_bd ~  ~ ~ ~ ~").gain(.78)
+$: s("~ rat_sd ~ rat_sd").gain(.74)
+$: s("rat_hh*8").gain(".25 .16 .29 .12")
+$: s("~ ~ ~ [~ rat_oh]").gain(.22)
+$: s("~ ~ [~ rat_rim] ~").gain(.31).sometimes(x => x.fast(2))

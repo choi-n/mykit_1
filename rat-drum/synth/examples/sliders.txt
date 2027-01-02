@@ -1,0 +1,14 @@
+// pattern starts from here
+setcpm(165/4)
+
+// press play first, then the sliders show up here
+stack(
+  s("ratxbd ~ ~ ratxbd ~ ~ ratxbd ~").gain(.65),
+  s("~ ratxsd ~ ratxsd").gain(.48),
+  s("ratxhh*8").gain(.16),
+  s("~ ~ ~ [~ ratxoh]").gain(.18)
+)
+  .ratmaterial(slider(0.5, 0, 1))
+  .rattension(slider(0.5, 0, 1))
+  .ratdecay(slider(0.5, 0, 1))
+  .ratvariation(slider(0, 0, 1))

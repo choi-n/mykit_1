@@ -1,0 +1,54 @@
+// rat, pattern 03, 165 bpm. import the samples folder first
+setcpm(165/4)
+
+// one row = one bar. 16 steps per bar unless it says otherwise, ~ is silent
+// numbers are how loud the hit is. change $: to _$: to mute it
+
+// kick. the first one in each bar is louder
+$: s("rat_bd").struct(`<
+  [x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]
+  [x ~ ~ ~ ~ ~ ~ x ~ ~ x ~ ~ ~ ~ ~]
+  [x ~ ~ ~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~]
+  [x ~ ~ x ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]
+>`).gain(".84 .66@15")
+
+// snare on 2 and 4
+$: s("rat_sd").struct("~ x ~ x").gain("~ .74 ~ .8")
+
+// quiet snares in between, about 6 ms late
+$: gain(`<
+  [~ ~ .12 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ .24 ~ .31 ~ ~ ~ ~ ~ .3]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ .21 ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ .2 ~ ~ ~ ~]
+>`).s("rat_sd").late(.0175/4)
+
+// snare roll at the end of bar 4
+$: gain("<~ ~ ~ [~ ~ ~ [~ [.23 .28 .33 .38 ~ ~ ~ ~]@3]]>").s("rat_sd")
+
+// closed hat, 8 steps per bar
+$: gain(`<
+  [.2 .28 .38 .32 .3 .36 .34 ~]
+  [.18 .23 .22 .27 .29 .29 .3 .2]
+  [.29 .21 .28 .17 .37 .31 .2 ~]
+  [.15 .34 .35 .33 .24 .36 .22 ~]
+>`).s("rat_hh")
+
+// extra quiet hats, also about 6 ms late
+$: s("rat_hh").struct(`<
+  [~ ~ ~ x ~ ~ ~ ~ ~ x ~ x ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ x ~ x ~ ~ ~ ~ ~ x]
+  [~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~]
+>`).gain(.11).late(.01625/4)
+
+// open hat
+$: gain("<[~ ~ ~ ~ ~ ~ ~ .32] ~ [~ ~ ~ ~ ~ ~ ~ .37] ~>").s("rat_oh")
+
+// tick
+$: s("rat_rim").struct(`<
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ x ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~]
+  [~ ~ ~ x ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ ~]
+>`).gain(.44)

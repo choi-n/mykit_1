@@ -1,0 +1,57 @@
+// rat, pattern 03 as midi, 165 bpm. no sound from the browser, it plays your drum rack
+setcpm(165/4)
+
+// your midi port. the strudel console lists the names after "available:"
+const port = 'IAC Driver Bus 1'
+
+// one row = one bar. 16 steps per bar unless it says otherwise, ~ is silent
+// numbers are how loud the hit is. change $: to _$: to mute it
+
+// kick. the first one in each bar is louder
+$: note(36).struct(`<
+  [x ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]
+  [x ~ ~ ~ ~ ~ ~ x ~ ~ x ~ ~ ~ ~ ~]
+  [x ~ ~ ~ ~ ~ x ~ ~ ~ ~ x ~ ~ ~ ~]
+  [x ~ ~ x ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~]
+>`).velocity(".84 .66@15").dur(.016).midichan(10).midi(port)
+
+// snare on 2 and 4
+$: note(38).struct("~ x ~ x").velocity("~ .74 ~ .8").dur(.016).midichan(10).midi(port)
+
+// quiet snares in between, about 6 ms late
+$: velocity(`<
+  [~ ~ .12 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ .24 ~ .31 ~ ~ ~ ~ ~ .3]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ .21 ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ .2 ~ ~ ~ ~]
+>`).note(38).late(.0175/4).dur(.016).midichan(10).midi(port)
+
+// snare roll at the end of bar 4
+$: velocity("<~ ~ ~ [~ ~ ~ [~ [.23 .28 .33 .38 ~ ~ ~ ~]@3]]>").note(38).dur(.016).midichan(10).midi(port)
+
+// closed hat, 8 steps per bar
+$: velocity(`<
+  [.2 .28 .38 .32 .3 .36 .34 ~]
+  [.18 .23 .22 .27 .29 .29 .3 .2]
+  [.29 .21 .28 .17 .37 .31 .2 ~]
+  [.15 .34 .35 .33 .24 .36 .22 ~]
+>`).note(42).dur(.016).midichan(10).midi(port)
+
+// extra quiet hats, also about 6 ms late
+$: note(42).struct(`<
+  [~ ~ ~ x ~ ~ ~ ~ ~ x ~ x ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ x ~ x ~ ~ ~ ~ ~ x]
+  [~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~]
+>`).velocity(.11).late(.01625/4).dur(.016).midichan(10).midi(port)
+
+// open hat
+$: velocity("<[~ ~ ~ ~ ~ ~ ~ .32] ~ [~ ~ ~ ~ ~ ~ ~ .37] ~>").note(46).dur(.016).midichan(10).midi(port)
+
+// tick
+$: note(37).struct(`<
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ x ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~]
+  [~ ~ ~ x ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ ~]
+>`).velocity(.44).dur(.016).midichan(10).midi(port)

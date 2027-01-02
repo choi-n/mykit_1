@@ -1,0 +1,8 @@
+// pattern starts from here!
+setcpm(165/4)
+stack(
+  s("ratxbd ~ ~ ratxbd ~ ~ ratxbd ~").gain(.65),
+  s("~ ratxsd ~ ratxsd").ratmaterial("<.3 .5 .8 .5>").gain(.48),
+  s("ratxhh*8").rattension(".4 .6 .5 .7").ratvariation(.35).gain(.16),
+  s("~ ~ ~ [~ ratxoh]").ratdecay("<.25 .6>").gain(.18)
+)
